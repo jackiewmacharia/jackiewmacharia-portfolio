@@ -10,7 +10,7 @@
     "astro": "astro"
   },
   "engines": {
-    "npm": ">=11",
+    "npm": ">=10",
     "node": ">=22"
   },
   "private": true,

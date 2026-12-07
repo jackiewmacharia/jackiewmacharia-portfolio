@@ -22,6 +22,16 @@ jackiewmacharia.dev.
 - `public/llms.txt` lists Blog and Projects even before they have
   content, on purpose, as a reminder to update it
 
+## Pull requests
+- Titles use Conventional Commits: `type(optional-scope): summary`, with
+  type one of feat, fix, docs, style, refactor, perf, test, build, ci,
+  chore, revert, content (new posts or projects). CI rejects others
+- Only squash merges are allowed, so the PR title becomes the commit on
+  `main`
+- Fill in `.github/pull_request_template.md`
+- CI (`.github/workflows/ci.yml`) runs `npm run build`, which includes
+  the type check
+
 ## Design
 - Follows system theme, dark as fallback, with a manual toggle
 - Clean, minimal developer aesthetic, not corporate
