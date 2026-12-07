@@ -26,7 +26,7 @@ pnpm-debug.log*
 .vscode/
 .idea/
 
-# generated search index (created by `npm run build`)
+# generated search index (created by `pnpm build`)
 public/pagefind/
 
 # netlify (old)

@@ -2,7 +2,7 @@
   "name": "jackiewmacharia-portfolio",
   "type": "module",
   "version": "0.1.2",
-  "packageManager": "npm@11.21.3",
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build && pagefind --site dist && node -e \"const{cpSync}=require('fs');cpSync('dist/pagefind','public/pagefind',{recursive:true})\"",
@@ -11,7 +11,6 @@
     "astro": "astro"
   },
   "engines": {
-    "npm": ">=10",
     "node": ">=22"
   },
   "private": true,
@@ -44,10 +43,5 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "typescript": "^6.0.3"
-  },
-  "allowScripts": {
-    "esbuild@0.27.7": true,
-    "fsevents@2.3.3": true,
-    "sharp@0.34.5": true
   }
 }

@@ -7,8 +7,8 @@ site with all content in the repo, deployed to Netlify at
 jackiewmacharia.dev.
 
 ## Commands
-- `npm run dev` — local dev server
-- `npm run check` — type check; `npm run build` runs it first, so a
+- `pnpm dev` — local dev server (`pnpm install` first; npm is not used)
+- `pnpm check` — type check; `pnpm build` runs it first, so a
   type error fails the Netlify deploy
 
 ## Conventions
@@ -29,7 +29,7 @@ jackiewmacharia.dev.
 - Only squash merges are allowed, so the PR title becomes the commit on
   `main`
 - Fill in `.github/pull_request_template.md`
-- CI (`.github/workflows/ci.yml`) runs `npm run build`, which includes
+- CI (`.github/workflows/ci.yml`) runs `pnpm build`, which includes
   the type check
 - Releases are automatic: on each push to `main`, `release.yml` runs
   commitizen (`.cz.toml`) to bump `package.json`, update `CHANGELOG.md`
