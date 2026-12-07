@@ -1,3 +1,9 @@
+## v0.1.2 (2026-12-07)
+
+### Fix
+
+- **deps**: update astro to v7 and typescript to v6 (#12)
+
 ## v0.1.1 (2026-12-07)
 
 ### Fix
