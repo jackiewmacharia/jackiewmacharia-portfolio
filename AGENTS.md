@@ -35,6 +35,8 @@ jackiewmacharia.dev.
   commitizen (`.cz.toml`) to bump `package.json`, update `CHANGELOG.md`
   and tag `vX.Y.Z` when there are feat/fix/breaking commits. Don't bump
   versions or edit `CHANGELOG.md` by hand
+- Renovate (`renovate.json`) opens dependency PRs daily (before 6am UTC); non-major
+  updates automerge once checks pass, majors and `0.x` wait for review
 
 ## Design
 - Follows system theme, dark as fallback, with a manual toggle
