@@ -37,8 +37,9 @@ jackiewmacharia.dev.
   versions or edit `CHANGELOG.md` by hand
 - Renovate (`renovate.json`) opens dependency PRs daily (before 6am UTC); non-major
   updates automerge once checks pass, majors and `0.x` wait for review.
-  Its PRs are all titled `chore(...)`, so dependency updates never
-  trigger a release
+  Runtime `dependencies` updates are titled `fix(deps)` and trigger a
+  patch release; devDependencies, Actions, Node and lockfile maintenance
+  are `chore(...)` and don't
 
 ## Design
 - Follows system theme, dark as fallback, with a manual toggle
