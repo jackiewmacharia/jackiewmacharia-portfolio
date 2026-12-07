@@ -1,7 +1,7 @@
 {
   "name": "jackiewmacharia-portfolio",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build && pagefind --site dist && node -e \"const{cpSync}=require('fs');cpSync('dist/pagefind','public/pagefind',{recursive:true})\"",
