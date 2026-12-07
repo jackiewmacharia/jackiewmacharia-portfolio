@@ -31,3 +31,10 @@ public/pagefind/
 
 # netlify (old)
 .netlify
+
+# claude
+CLAUDE.local.md
+CLAUDE.local.md.example
+.claude/*
+!.claude/settings.json
+.claudeignore

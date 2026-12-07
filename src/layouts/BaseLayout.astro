@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
 
 interface Props {
   title?: string;
@@ -17,14 +18,16 @@ interface Props {
 }
 
 const {
-  title = "Jackie Macharia | Software Engineer",
-  description = 'Jackie Macharia — Software Engineer building great user experiences.',
+  title = "Jackie Macharia | Senior Software Engineer",
+  description = 'Jackie Macharia — Senior Software Engineer building great user experiences.',
   ogImage = '/og-default.png',
   ogImageAlt,
   canonicalUrl,
   ogType = 'website',
   articleMeta,
 } = Astro.props;
+
+const hasPosts = (await getCollection('blog', ({ data }) => !data.draft)).length > 0;
 
 const canonicalURL = canonicalUrl
   ? new URL(canonicalUrl, Astro.site)
@@ -39,7 +42,9 @@ const canonicalURL = canonicalUrl
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title="Jackie Macharia's Blog" href="/rss.xml" />
+    {hasPosts && (
+      <link rel="alternate" type="application/rss+xml" title="Jackie Macharia's Blog" href="/rss.xml" />
+    )}
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -72,9 +77,11 @@ const canonicalURL = canonicalUrl
 
     <slot name="head" />
 
-    <!-- Anti-FOUC: apply stored theme before first paint -->
+    <!-- Anti-FOUC: apply stored theme, else system theme (dark fallback), before first paint -->
     <script is:inline>
-      document.documentElement.dataset.theme = localStorage.getItem('theme') ?? 'dark';
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') ??
+        (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     </script>
   </head>
   <body class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">

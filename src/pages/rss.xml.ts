@@ -10,7 +10,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: "Jackie Macharia's Blog",
     description:
-      'Collection of my musings along the way.',
+      'Writing about life experiences, my career, AI, agentic systems, and building for the web.',
     site: context.site!,
     items: posts.map(post => ({
       title: post.data.title,

@@ -1,5 +1,8 @@
 ---
+import { getCollection } from 'astro:content';
+
 const year = new Date().getFullYear();
+const hasPosts = (await getCollection('blog', ({ data }) => !data.draft)).length > 0;
 ---
 
 <footer class="mt-20 border-t border-border">
@@ -25,7 +28,7 @@ const year = new Date().getFullYear();
       <a href="mailto:portfoliojwm@gmail.com" class="transition-colors hover:text-primary">
         Email
       </a>
-      <a href="/rss.xml" class="transition-colors hover:text-primary">RSS</a>
+      {hasPosts && <a href="/rss.xml" class="transition-colors hover:text-primary">RSS</a>}
       <a href="/sitemap-index.xml" class="transition-colors hover:text-primary">Sitemap</a>
       <a href="/legal" class="transition-colors hover:text-primary">Legal</a>
     </nav>

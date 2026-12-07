@@ -7,8 +7,8 @@ export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>('dark');
 
   useEffect(() => {
-    const stored = localStorage.getItem('theme') as Theme | null;
-    setTheme(stored ?? 'dark');
+    // Theme is resolved before first paint in BaseLayout; mirror it here
+    setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
   }, []);
 
   function toggle() {

@@ -1,3 +1,2 @@
-https://jackiewmacharia.netlify.app https://www.jackiewmacharia.dev 301!
-
-http://jackiewmacharia.netlify.app http://www.jackiewmacharia.dev 301!
+https://jackiewmacharia.netlify.app/*  https://jackiewmacharia.dev/:splat  301!
+http://jackiewmacharia.netlify.app/*   https://jackiewmacharia.dev/:splat  301!

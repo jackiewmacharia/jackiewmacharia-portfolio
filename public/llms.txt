@@ -1,0 +1,16 @@
+# Jackie Macharia
+
+> Personal site of Jackie Macharia, a Senior Software Engineer with experience at Microsoft, Netlify, and bettermarks, with a background in developer tooling, web platforms, and adaptive learning. Writes about life experiences, career, AI, agentic systems, and building for the web.
+
+## Pages
+
+- [Home](https://jackiewmacharia.dev/): Introduction and links
+- [About](https://jackiewmacharia.dev/about): Bio, skills, and experience timeline
+- [Projects](https://jackiewmacharia.dev/projects): Engineering projects with stack, source, and live links
+- [Blog](https://jackiewmacharia.dev/blog): Writing on life experiences, career, AI, agentic systems, and building for the web
+- [RSS feed](https://jackiewmacharia.dev/rss.xml): Blog posts feed
+
+## Elsewhere
+
+- [GitHub](https://github.com/jackiewmacharia)
+- [LinkedIn](https://www.linkedin.com/in/jackiewmacharia/)

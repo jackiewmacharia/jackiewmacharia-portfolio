@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { buttonVariants } from '../lib/variants';
+import { getCollection } from 'astro:content';
+
+const hasPosts = (await getCollection('blog', ({ data }) => !data.draft)).length > 0;
 ---
 
 <BaseLayout
@@ -27,7 +30,9 @@ import { buttonVariants } from '../lib/variants';
 
       <div class="flex flex-wrap gap-4">
         <a href="/" class={buttonVariants({ variant: 'primary' })}>go home</a>
-        <a href="/blog" class={buttonVariants({ variant: 'ghost' })}>read the blog</a>
+        {hasPosts && (
+          <a href="/blog" class={buttonVariants({ variant: 'ghost' })}>read the blog</a>
+        )}
       </div>
     </div>
   </main>

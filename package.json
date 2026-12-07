@@ -4,8 +4,9 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist && node -e \"const{cpSync}=require('fs');cpSync('dist/pagefind','public/pagefind',{recursive:true})\"",
+    "build": "astro check && astro build && pagefind --site dist && node -e \"const{cpSync}=require('fs');cpSync('dist/pagefind','public/pagefind',{recursive:true})\"",
     "preview": "astro preview",
+    "check": "astro check",
     "astro": "astro"
   },
   "engines": {
@@ -36,6 +37,7 @@
     "tailwindcss": "^4.0.0"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@fontsource/inter": "^5.2.8",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",

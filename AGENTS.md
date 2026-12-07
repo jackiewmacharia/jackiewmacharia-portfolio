@@ -1,0 +1,32 @@
+# AGENTS.md — jackiewmacharia.dev
+
+Personal site of Jackie Macharia, Senior Software Engineer: an
+introduction, CV, project showcase, and a blog about life experiences,
+career, AI, agentic systems, and building for the web. A static Astro
+site with all content in the repo, deployed to Netlify at
+jackiewmacharia.dev.
+
+## Commands
+- `npm run dev` — local dev server
+- `npm run check` — type check; `npm run build` runs it first, so a
+  type error fails the Netlify deploy
+
+## Conventions
+- TypeScript everywhere (`.astro` or `.tsx`)
+- Astro components for static shells; React islands only where
+  interactivity is needed
+- No external CMS: blog posts are MDX in `src/content/blog/`, projects
+  are JSON in `src/content/projects/` (schemas in `src/content.config.ts`)
+- Blog and Projects links (nav, buttons, RSS) hide themselves while their
+  collection is empty; don't hard-code them
+- `public/llms.txt` lists Blog and Projects even before they have
+  content, on purpose, as a reminder to update it
+
+## Design
+- Follows system theme, dark as fallback, with a manual toggle
+- Clean, minimal developer aesthetic, not corporate
+- Good typography for long-form reading
+- Fast: minimal JS, Lighthouse scores matter
+
+## Gotchas
+- A deleted post can linger in local builds; clear `.astro/data-store.json`
