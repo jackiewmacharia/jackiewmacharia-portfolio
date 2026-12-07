@@ -3,6 +3,6 @@ name = "cz_conventional_commits"
 version_provider = "npm"
 version_scheme = "semver2"
 tag_format = "v$version"
-bump_message = "chore(release): v$new_version"
+bump_message = "bump: v$new_version"
 update_changelog_on_bump = true
 major_version_zero = true
