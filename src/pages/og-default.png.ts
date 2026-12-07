@@ -42,7 +42,7 @@ export const GET: APIRoute = async () => {
         createElement('div', {
           key: 'title',
           style: { color: '#a1a1aa', fontSize: 28, fontWeight: 400 },
-        }, 'Software Engineer building great user experiences.'),
+        }, 'Senior Software Engineer building great user experiences.'),
       ]),
     ]),
     {
