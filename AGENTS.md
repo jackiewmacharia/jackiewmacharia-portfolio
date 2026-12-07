@@ -31,6 +31,10 @@ jackiewmacharia.dev.
 - Fill in `.github/pull_request_template.md`
 - CI (`.github/workflows/ci.yml`) runs `npm run build`, which includes
   the type check
+- Releases are automatic: on each push to `main`, `release.yml` runs
+  commitizen (`.cz.toml`) to bump `package.json`, update `CHANGELOG.md`
+  and tag `vX.Y.Z` when there are feat/fix/breaking commits. Don't bump
+  versions or edit `CHANGELOG.md` by hand
 
 ## Design
 - Follows system theme, dark as fallback, with a manual toggle
