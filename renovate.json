@@ -1,6 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", ":semanticCommits", ":dependencyDashboard"],
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":dependencyDashboard",
+    ":semanticCommitTypeAll(chore)"
+  ],
   "schedule": ["before 6am"],
   "prConcurrentLimit": 3,
   "minimumReleaseAge": "3 days",
@@ -9,10 +14,13 @@
   },
   "packageRules": [
     {
+      "description": "Low-risk updates automerge, so don't let them queue behind ones waiting for review",
       "matchUpdateTypes": ["minor", "patch"],
       "matchCurrentVersion": "!/^0/",
       "groupName": "non-major dependencies",
-      "automerge": true
+      "automerge": true,
+      "prConcurrentLimit": 0,
+      "branchConcurrentLimit": 0
     },
     {
       "matchManagers": ["github-actions"],

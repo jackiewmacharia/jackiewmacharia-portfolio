@@ -36,7 +36,9 @@ jackiewmacharia.dev.
   and tag `vX.Y.Z` when there are feat/fix/breaking commits. Don't bump
   versions or edit `CHANGELOG.md` by hand
 - Renovate (`renovate.json`) opens dependency PRs daily (before 6am UTC); non-major
-  updates automerge once checks pass, majors and `0.x` wait for review
+  updates automerge once checks pass, majors and `0.x` wait for review.
+  Its PRs are all titled `chore(...)`, so dependency updates never
+  trigger a release
 
 ## Design
 - Follows system theme, dark as fallback, with a manual toggle
