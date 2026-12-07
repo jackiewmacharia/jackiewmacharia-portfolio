@@ -1,7 +1,8 @@
 {
   "name": "jackiewmacharia-portfolio",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "packageManager": "npm@11.21.3",
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build && pagefind --site dist && node -e \"const{cpSync}=require('fs');cpSync('dist/pagefind','public/pagefind',{recursive:true})\"",
@@ -25,14 +26,14 @@
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.2.4",
     "astro": "^6.3.5",
-    "astro-expressive-code": "^0.42.0",
+    "astro-expressive-code": "^0.44.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "pagefind": "^1.5.2",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "rehype-external-links": "^3.0.0",
-    "satori": "^0.26.0",
+    "satori": "^0.64.0",
     "tailwind-merge": "^3.5.0",
     "tailwindcss": "^4.0.0"
   },
