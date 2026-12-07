@@ -1,3 +1,9 @@
+## v0.1.3 (2026-12-07)
+
+### Fix
+
+- sync code block theme, slugify tag URLs, use trailing slashes (#25)
+
 ## v0.1.2 (2026-12-07)
 
 ### Fix
