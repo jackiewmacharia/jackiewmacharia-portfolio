@@ -9,6 +9,8 @@ import { unified } from '@astrojs/markdown-remark';
 
 export default defineConfig({
   site: 'https://jackiewmacharia.dev',
+  // Netlify serves pages as directories and redirects /about to /about/, so link to the slashed form
+  trailingSlash: 'always',
   markdown: {
     processor: unified({
       rehypePlugins: [
@@ -19,6 +21,9 @@ export default defineConfig({
   integrations: [
     expressiveCode({
       themes: ['github-dark', 'github-light'],
+      // Follow the site's data-theme="dark|light" (set by the toggle), not the OS setting
+      themeCssSelector: (theme) => `[data-theme='${theme.type}']`,
+      useDarkModeMediaQuery: false,
     }),
     mdx(),
     react(),

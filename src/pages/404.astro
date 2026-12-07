@@ -31,7 +31,7 @@ const hasPosts = (await getCollection('blog', ({ data }) => !data.draft)).length
       <div class="flex flex-wrap gap-4">
         <a href="/" class={buttonVariants({ variant: 'primary' })}>go home</a>
         {hasPosts && (
-          <a href="/blog" class={buttonVariants({ variant: 'ghost' })}>read the blog</a>
+          <a href="/blog/" class={buttonVariants({ variant: 'ghost' })}>read the blog</a>
         )}
       </div>
     </div>

@@ -1,5 +1,6 @@
 ---
 import { tagVariants } from '../lib/variants';
+import { tagHref } from '../lib/utils';
 
 interface Props {
   title: string;
@@ -19,7 +20,7 @@ const formattedDate = publishDate.toLocaleDateString('en-US', {
 ---
 
 <article class="group border-b border-border py-8 last:border-b-0">
-  <a href={`/blog/${slug}`} class="block">
+  <a href={`/blog/${slug}/`} class="block">
     <div class="mb-2 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
       <h2 class="text-lg font-semibold text-foreground transition-colors group-hover:text-primary">
         {title}
@@ -32,7 +33,7 @@ const formattedDate = publishDate.toLocaleDateString('en-US', {
     {tags.map(tag => (
       <li>
         <a
-          href={`/blog/tags/${tag}`}
+          href={tagHref(tag)}
           class={`${tagVariants({ style: 'inline' })} transition-colors hover:text-primary`}
         >
           #{tag}
