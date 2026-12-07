@@ -30,7 +30,7 @@ const hasPosts = (await getCollection('blog', ({ data }) => !data.draft)).length
       </a>
       {hasPosts && <a href="/rss.xml" class="transition-colors hover:text-primary">RSS</a>}
       <a href="/sitemap-index.xml" class="transition-colors hover:text-primary">Sitemap</a>
-      <a href="/legal" class="transition-colors hover:text-primary">Legal</a>
+      <a href="/legal/" class="transition-colors hover:text-primary">Legal</a>
     </nav>
   </div>
 </footer>

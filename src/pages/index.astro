@@ -29,7 +29,7 @@ const showScrollIndicator = recentPosts.length > 0 || featuredProjects.length > 
             I build developer tools and web platforms, currently making education better at bettermarks.
           </p>
           <div class="flex flex-wrap gap-4">
-            <a href="/about" class={buttonVariants({ variant: 'primary' })}>about me</a>
+            <a href="/about/" class={buttonVariants({ variant: 'primary' })}>about me</a>
             <a
               href="https://github.com/jackiewmacharia"
               target="_blank"
@@ -47,7 +47,7 @@ const showScrollIndicator = recentPosts.length > 0 || featuredProjects.length > 
               linkedin
             </a>
             {recentPosts.length > 0 && (
-              <a href="/blog" class={buttonVariants({ variant: 'ghost' })}>blog</a>
+              <a href="/blog/" class={buttonVariants({ variant: 'ghost' })}>blog</a>
             )}
           </div>
         </div>
@@ -70,7 +70,7 @@ const showScrollIndicator = recentPosts.length > 0 || featuredProjects.length > 
       <section id="content" class="mx-auto max-w-5xl border-t border-border px-6 py-20">
         <div class="mb-10 flex items-baseline justify-between">
           <h2 class="text-xs font-mono uppercase tracking-widest text-muted-foreground">Recent Writing</h2>
-          <a href="/blog" class="text-sm font-mono text-primary transition-colors hover:text-primary-hover">
+          <a href="/blog/" class="text-sm font-mono text-primary transition-colors hover:text-primary-hover">
             all posts &rarr;
           </a>
         </div>
@@ -82,7 +82,7 @@ const showScrollIndicator = recentPosts.length > 0 || featuredProjects.length > 
               day: 'numeric',
             });
             return (
-              <a href={`/blog/${post.id}`} class="group flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between">
+              <a href={`/blog/${post.id}/`} class="group flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between">
                 <span class="font-medium text-foreground transition-colors group-hover:text-primary">
                   {post.data.title}
                 </span>
@@ -99,7 +99,7 @@ const showScrollIndicator = recentPosts.length > 0 || featuredProjects.length > 
       <section class="mx-auto max-w-5xl border-t border-border px-6 py-20">
         <div class="mb-10 flex items-baseline justify-between">
           <h2 class="text-xs font-mono uppercase tracking-widest text-muted-foreground">Featured Projects</h2>
-          <a href="/projects" class="text-sm font-mono text-primary transition-colors hover:text-primary-hover">
+          <a href="/projects/" class="text-sm font-mono text-primary transition-colors hover:text-primary-hover">
             all projects &rarr;
           </a>
         </div>
