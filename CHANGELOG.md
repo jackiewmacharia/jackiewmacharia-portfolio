@@ -1,3 +1,9 @@
+## v0.1.4 (2026-12-15)
+
+### Perf
+
+- drop React theme toggle island, optimise hero images, cache hashed assets (#26)
+
 ## v0.1.3 (2026-12-07)
 
 ### Fix

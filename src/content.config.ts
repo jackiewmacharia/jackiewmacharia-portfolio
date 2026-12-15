@@ -8,13 +8,16 @@ const blog = defineCollection({
     base: './src/content/blog',
     generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/, ''),
   }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     publishDate: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
-    heroImage: z.string().optional(),
+    // Path relative to the post, e.g. ./hero.jpg; optimised at build time
+    heroImage: image().optional(),
+    // Leave unset for a decorative image
+    heroAlt: z.string().optional(),
   }),
 });
 

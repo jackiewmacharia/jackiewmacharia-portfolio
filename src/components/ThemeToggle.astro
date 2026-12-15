@@ -1,0 +1,44 @@
+---
+// Icons switch via the dark: variant, so they're correct from first paint (theme is set in BaseLayout's head)
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Dark mode"
+  aria-pressed="true"
+  class="p-1 text-muted-foreground transition-colors hover:text-primary"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden h-4 w-4 dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 6a6 6 0 100 12A6 6 0 0012 6z" />
+  </svg>
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+  </svg>
+</button>
+
+<script>
+  // Bundled once, however many toggles are on the page (Header renders a desktop and a mobile one)
+  const root = document.documentElement;
+  const toggles = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+
+  const sync = () => {
+    const isDark = root.dataset.theme === 'dark';
+    toggles.forEach(t => t.setAttribute('aria-pressed', String(isDark)));
+  };
+
+  toggles.forEach(t =>
+    t.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // Storage blocked (e.g. private mode): the theme still applies for this page
+      }
+      sync();
+    }),
+  );
+
+  sync();
+</script>
