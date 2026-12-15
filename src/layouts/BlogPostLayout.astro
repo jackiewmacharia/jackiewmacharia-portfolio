@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import { Image } from 'astro:assets';
 import { tagVariants } from '../lib/variants';
 import type { CollectionEntry } from 'astro:content';
 
@@ -8,7 +9,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, publishDate, tags, heroImage } = post.data;
+const { title, description, publishDate, tags, heroImage, heroAlt } = post.data;
 
 const formattedDate = publishDate.toLocaleDateString('en-US', {
   year: 'numeric',
@@ -41,9 +42,14 @@ const formattedDate = publishDate.toLocaleDateString('en-US', {
     </header>
 
     {heroImage && (
-      <img
+      <Image
         src={heroImage}
-        alt={title}
+        alt={heroAlt ?? ''}
+        width={1344}
+        widths={[672, 1344]}
+        sizes="(min-width: 720px) 672px, calc(100vw - 48px)"
+        loading="eager"
+        fetchpriority="high"
         class="mb-10 aspect-video w-full rounded-lg object-cover"
       />
     )}
