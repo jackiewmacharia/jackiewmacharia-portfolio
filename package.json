@@ -2,7 +2,7 @@
   "name": "jackiewmacharia-portfolio",
   "type": "module",
   "version": "0.1.4",
-  "packageManager": "pnpm@12.30.0",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build && pagefind --site dist && node -e \"const{cpSync}=require('fs');cpSync('dist/pagefind','public/pagefind',{recursive:true})\"",
