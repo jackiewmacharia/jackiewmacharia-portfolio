@@ -1,3 +1,9 @@
+## v0.1.7 (2026-12-29)
+
+### Refactor
+
+- share one OG image renderer and vendor its fonts (#43)
+
 ## v0.1.6 (2026-12-29)
 
 ### Fix
