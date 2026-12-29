@@ -1,5 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { getPosts } from '../../lib/content';
 import { createElement } from 'react';
 import OgImage from '../../components/OgImage';
 import { renderOgPng } from '../../lib/og';
@@ -7,7 +8,7 @@ import { renderOgPng } from '../../lib/og';
 type Props = { post: CollectionEntry<'blog'> };
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getPosts();
   return posts.map(post => ({
     params: { slug: post.id },
     props: { post },

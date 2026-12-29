@@ -2,9 +2,10 @@
 import ThemeToggle from './ThemeToggle.astro';
 import { navLinkVariants } from '../lib/variants';
 import { getCollection } from 'astro:content';
+import { getPosts } from '../lib/content';
 
 const [allPosts, allProjects] = await Promise.all([
-  getCollection('blog', ({ data }) => !data.draft),
+  getPosts(),
   getCollection('projects'),
 ]);
 

@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { getCollection } from 'astro:content';
+import { hasPosts } from '../lib/content';
 
 interface Props {
   title?: string;
@@ -27,7 +27,7 @@ const {
   articleMeta,
 } = Astro.props;
 
-const hasPosts = (await getCollection('blog', ({ data }) => !data.draft)).length > 0;
+const showBlog = await hasPosts();
 
 const canonicalURL = canonicalUrl
   ? new URL(canonicalUrl, Astro.site)
@@ -42,7 +42,7 @@ const canonicalURL = canonicalUrl
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {hasPosts && (
+    {showBlog && (
       <link rel="alternate" type="application/rss+xml" title="Jackie Macharia's Blog" href="/rss.xml" />
     )}
 

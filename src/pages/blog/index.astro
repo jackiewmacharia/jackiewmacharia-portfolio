@@ -3,14 +3,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import BlogCard from '../../components/BlogCard.astro';
 import { tagVariants } from '../../lib/variants';
 import { slugify, tagHref } from '../../lib/utils';
-import { getCollection } from 'astro:content';
+import { getPosts } from '../../lib/content';
 
-const allPosts = await getCollection('blog', ({ data }) => !data.draft);
-const posts = allPosts.sort(
-  (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
-);
+const posts = await getPosts();
 // One entry per tag page: tags that slugify the same ("AI", "ai") share a page
-const tagsBySlug = new Map(allPosts.flatMap(p => p.data.tags).map(tag => [slugify(tag), tag]));
+const tagsBySlug = new Map(posts.flatMap(p => p.data.tags).map(tag => [slugify(tag), tag]));
 const allTags = [...tagsBySlug.values()].sort();
 ---
 
