@@ -1,3 +1,9 @@
+## v0.1.10 (2026-12-29)
+
+### Fix
+
+- add catch-all group and sitemap to robots.txt (#46)
+
 ## v0.1.9 (2026-12-29)
 
 ### Refactor
