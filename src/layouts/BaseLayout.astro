@@ -15,6 +15,7 @@ interface Props {
     publishDate: Date;
     tags: string[];
   };
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
@@ -25,6 +26,7 @@ const {
   canonicalUrl,
   ogType = 'website',
   articleMeta,
+  jsonLd,
 } = Astro.props;
 
 const showBlog = await hasPosts();
@@ -76,6 +78,11 @@ const canonicalURL = canonicalUrl
     <meta name="twitter:image:alt" content={ogImageAlt ?? title} />
 
     <slot name="head" />
+
+    {jsonLd && (
+      // Escape "<" so a value containing "</script>" can't end the tag early
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    )}
 
     <!-- Anti-FOUC: apply stored theme, else system theme, before first paint.
          <html data-theme="dark"> above is the fallback when JS is off or this throws -->

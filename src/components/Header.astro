@@ -1,12 +1,11 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import { navLinkVariants } from '../lib/variants';
-import { getCollection } from 'astro:content';
-import { getPosts } from '../lib/content';
+import { getPosts, getProjects } from '../lib/content';
 
 const [allPosts, allProjects] = await Promise.all([
   getPosts(),
-  getCollection('projects'),
+  getProjects(),
 ]);
 
 const navLinks = [
