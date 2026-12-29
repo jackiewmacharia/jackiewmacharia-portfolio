@@ -3,6 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 import { Image } from 'astro:assets';
 import { tagVariants } from '../lib/variants';
 import { formatDate, isoDate } from '../lib/utils';
+import { person } from '../lib/jsonLd';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -12,15 +13,30 @@ interface Props {
 const { post } = Astro.props;
 const { title, description, publishDate, tags, heroImage, heroAlt } = post.data;
 
+const ogImage = `/og/${post.id}.png`;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: publishDate.toISOString(),
+  url,
+  mainEntityOfPage: url,
+  image: new URL(ogImage, Astro.site).href,
+  keywords: tags,
+  author: person,
+};
 ---
 
 <BaseLayout
   title={`${title} | Jackie Macharia`}
   description={description}
-  ogImage={`/og/${post.id}.png`}
+  ogImage={ogImage}
   ogImageAlt={title}
   ogType="article"
   articleMeta={{ publishDate, tags }}
+  jsonLd={jsonLd}
 >
   <main class="mx-auto max-w-2xl px-6 py-16" data-pagefind-body>
     <header class="mb-10">
