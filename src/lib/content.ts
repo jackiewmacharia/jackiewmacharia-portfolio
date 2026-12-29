@@ -7,3 +7,9 @@ export async function getPosts() {
 }
 
 export const hasPosts = async () => (await getPosts()).length > 0;
+
+// Sorted by title so the order doesn't depend on the filesystem
+export async function getProjects() {
+  const projects = await getCollection('projects');
+  return projects.sort((a, b) => a.data.title.localeCompare(b.data.title));
+}
