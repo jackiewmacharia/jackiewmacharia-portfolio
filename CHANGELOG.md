@@ -1,3 +1,9 @@
+## v0.1.9 (2026-12-29)
+
+### Refactor
+
+- share post queries and date formatting, format dates in UTC (#44)
+
 ## v0.1.8 (2026-12-29)
 
 ### Fix
