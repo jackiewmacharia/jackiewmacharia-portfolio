@@ -1,3 +1,9 @@
+## v0.1.5 (2026-12-29)
+
+### Fix
+
+- **deps**: update dependency satori to ^0.67.0 (#32)
+
 ## v0.1.4 (2026-12-15)
 
 ### Perf
