@@ -2,9 +2,23 @@ interface OgImageProps {
   title: string;
   description: string;
   tags?: string[];
+  // 'site' is the default card (og-default.png): larger text, no wrapping limits
+  variant?: 'post' | 'site';
 }
 
-export default function OgImage({ title, description, tags = [] }: OgImageProps) {
+const textStyles = {
+  post: {
+    title: { fontSize: 64, maxWidth: 900 },
+    description: { fontSize: 24, lineHeight: 1.4, maxWidth: 820 },
+  },
+  site: {
+    title: { fontSize: 72 },
+    description: { fontSize: 28 },
+  },
+};
+
+export default function OgImage({ title, description, tags = [], variant = 'post' }: OgImageProps) {
+  const text = textStyles[variant];
   return (
     <div
       style={{
@@ -33,10 +47,9 @@ export default function OgImage({ title, description, tags = [] }: OgImageProps)
         <div
           style={{
             color: '#f4f4f5',
-            fontSize: 64,
             fontWeight: 700,
             lineHeight: 1.1,
-            maxWidth: 900,
+            ...text.title,
           }}
         >
           {title}
@@ -44,10 +57,8 @@ export default function OgImage({ title, description, tags = [] }: OgImageProps)
         <div
           style={{
             color: '#a1a1aa',
-            fontSize: 24,
             fontWeight: 400,
-            lineHeight: 1.4,
-            maxWidth: 820,
+            ...text.description,
           }}
         >
           {description}
