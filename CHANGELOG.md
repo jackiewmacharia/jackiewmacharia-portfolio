@@ -1,3 +1,9 @@
+## v0.1.11 (2026-12-29)
+
+### Refactor
+
+- **projects**: reuse ProjectCard on home, sort projects, optional githubUrl (#47)
+
 ## v0.1.10 (2026-12-29)
 
 ### Fix
