@@ -1,20 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import { buttonVariants } from '../lib/variants';
-import { getCollection } from 'astro:content';
-import { getPosts } from '../lib/content';
+import { getPosts, getProjects } from '../lib/content';
 import { formatDate, isoDate } from '../lib/utils';
+import { person } from '../lib/jsonLd';
 
 const recentPosts = (await getPosts()).slice(0, 3);
 
-const featuredProjects = (await getCollection('projects'))
+const featuredProjects = (await getProjects())
   .filter(p => p.data.featured)
   .slice(0, 3);
 
 const showScrollIndicator = recentPosts.length > 0 || featuredProjects.length > 0;
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={{ '@context': 'https://schema.org', ...person }}>
   <main class="flex flex-1 flex-col">
     <!-- Hero -->
     <section id="hero" class="mx-auto flex flex-1 max-w-5xl flex-col px-6">
@@ -100,30 +101,14 @@ const showScrollIndicator = recentPosts.length > 0 || featuredProjects.length > 
         </div>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featuredProjects.map(project => (
-            <div class="rounded-lg border border-border bg-surface p-5 transition-colors hover:border-primary/40">
-              <h3 class="mb-2 font-semibold text-foreground">{project.data.title}</h3>
-              <p class="mb-4 text-sm text-muted-foreground">{project.data.description}</p>
-              <div class="flex gap-3 text-xs font-mono">
-                <a
-                  href={project.data.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-muted-foreground transition-colors hover:text-primary"
-                >
-                  GitHub &rarr;
-                </a>
-                {project.data.liveUrl && (
-                  <a
-                    href={project.data.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-muted-foreground transition-colors hover:text-primary"
-                  >
-                    Live &rarr;
-                  </a>
-                )}
-              </div>
-            </div>
+            <ProjectCard
+              title={project.data.title}
+              description={project.data.description}
+              stack={project.data.stack}
+              githubUrl={project.data.githubUrl}
+              liveUrl={project.data.liveUrl}
+              featured={true}
+            />
           ))}
         </div>
       </section>

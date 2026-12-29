@@ -1,3 +1,21 @@
+## v0.2.0 (2026-12-29)
+
+### Feat
+
+- **seo**: add JSON-LD structured data (#49)
+
+## v0.1.11 (2026-12-29)
+
+### Refactor
+
+- **projects**: reuse ProjectCard on home, sort projects, optional githubUrl (#47)
+
+## v0.1.10 (2026-12-29)
+
+### Fix
+
+- add catch-all group and sitemap to robots.txt (#46)
+
 ## v0.1.9 (2026-12-29)
 
 ### Refactor
