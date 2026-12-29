@@ -5,7 +5,7 @@
   "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && pagefind --site dist && node -e \"const{cpSync}=require('fs');cpSync('dist/pagefind','public/pagefind',{recursive:true})\"",
+    "build": "astro check && astro build && pagefind --site dist",
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro"

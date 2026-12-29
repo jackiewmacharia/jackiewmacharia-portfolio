@@ -15,13 +15,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <div id="search"></div>
 
-    <!-- Shown only when Pagefind hasn't been built yet -->
+    <!-- Shown when the Pagefind index isn't there, e.g. under `pnpm dev` (it's built into dist/ only) -->
     <div id="search-unavailable" class="hidden rounded-lg border border-border bg-surface px-5 py-4 text-sm font-mono text-muted-foreground">
       <span class="select-none text-muted-foreground/60">~ $ </span>
-      <span class="text-primary">pnpm build</span>
+      <span class="text-primary">pnpm build &amp;&amp; pnpm preview</span>
       <br />
       <span class="mt-2 block text-xs text-muted-foreground">
-        Search index is built at deploy time. Run <code class="text-primary">pnpm build</code> locally to use search.
+        The search index is built with the site, so search doesn't run under <code class="text-primary">pnpm dev</code>. Build and preview to try it locally.
       </span>
     </div>
   </main>
