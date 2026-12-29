@@ -27,10 +27,14 @@
     toggles.forEach(t => t.setAttribute('aria-pressed', String(isDark)));
   };
 
+  // Tracked in memory too, so a choice still sticks for this page when storage is blocked
+  let picked = false;
+
   toggles.forEach(t =>
     t.addEventListener('click', () => {
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
       root.dataset.theme = next;
+      picked = true;
       try {
         localStorage.setItem('theme', next);
       } catch {
@@ -39,6 +43,17 @@
       sync();
     }),
   );
+
+  // Follow OS theme changes until the user picks a theme with the toggle
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
+    let stored = null;
+    try {
+      stored = localStorage.getItem('theme');
+    } catch {}
+    if (picked || stored) return;
+    root.dataset.theme = e.matches ? 'light' : 'dark';
+    sync();
+  });
 
   sync();
 </script>

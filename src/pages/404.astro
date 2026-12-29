@@ -25,7 +25,7 @@ const hasPosts = (await getCollection('blog', ({ data }) => !data.draft)).length
         <br />
         <span class="select-none text-muted-foreground/60">~ $ </span><span class="text-red-500">no results found</span>
         <br />
-        <span class="select-none text-muted-foreground/60">~ $ </span><span class="inline-block h-4 w-2 animate-pulse bg-primary align-middle"></span>
+        <span class="select-none text-muted-foreground/60">~ $ </span><span class="inline-block h-4 w-2 motion-safe:animate-pulse bg-primary align-middle"></span>
       </div>
 
       <div class="flex flex-wrap gap-4">

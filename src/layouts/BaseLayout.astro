@@ -77,11 +77,17 @@ const canonicalURL = canonicalUrl
 
     <slot name="head" />
 
-    <!-- Anti-FOUC: apply stored theme, else system theme (dark fallback), before first paint -->
+    <!-- Anti-FOUC: apply stored theme, else system theme, before first paint.
+         <html data-theme="dark"> above is the fallback when JS is off or this throws -->
     <script is:inline>
+      let stored = null;
+      try {
+        stored = localStorage.getItem('theme');
+      } catch {}
       document.documentElement.dataset.theme =
-        localStorage.getItem('theme') ??
-        (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        stored === 'light' || stored === 'dark'
+          ? stored
+          : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     </script>
   </head>
   <body class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
