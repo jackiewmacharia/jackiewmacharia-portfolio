@@ -1,3 +1,9 @@
+## v0.1.6 (2026-12-29)
+
+### Fix
+
+- harden theme script and improve accessibility (#42)
+
 ## v0.1.5 (2026-12-29)
 
 ### Fix
