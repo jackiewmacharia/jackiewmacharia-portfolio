@@ -19,6 +19,9 @@ const navLinks = [
 const pathname = Astro.url.pathname;
 const isActive = (href: string) =>
   href === '/' ? pathname === '/' : pathname.startsWith(href);
+// "page" on the page itself, "true" inside its section (e.g. a post under Blog)
+const ariaCurrent = (href: string) =>
+  pathname === href ? 'page' : isActive(href) ? 'true' : undefined;
 ---
 
 <header class="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-sm">
@@ -34,7 +37,7 @@ const isActive = (href: string) =>
     <ul class="hidden items-center gap-6 md:flex">
       {navLinks.map(({ href, label }) => (
         <li>
-          <a href={href} class={navLinkVariants({ active: isActive(href) })}>
+          <a href={href} aria-current={ariaCurrent(href)} class={navLinkVariants({ active: isActive(href) })}>
             {label}
           </a>
         </li>
@@ -49,7 +52,9 @@ const isActive = (href: string) =>
       <ThemeToggle />
       <button
         id="mobile-menu-toggle"
+        type="button"
         aria-label="Toggle navigation menu"
+        aria-controls="mobile-menu"
         aria-expanded="false"
         class="p-1 text-muted-foreground transition-colors hover:text-foreground"
       >
@@ -68,7 +73,7 @@ const isActive = (href: string) =>
     <ul class="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-4">
       {navLinks.map(({ href, label }) => (
         <li>
-          <a href={href} class={navLinkVariants({ active: isActive(href) })}>
+          <a href={href} aria-current={ariaCurrent(href)} class={navLinkVariants({ active: isActive(href) })}>
             {label}
           </a>
         </li>

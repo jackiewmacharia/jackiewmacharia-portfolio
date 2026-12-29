@@ -33,25 +33,6 @@
   --primary-hover:       var(--color-amber-300);
 }
 
-/* OS-level fallback when no data-theme is set */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not([data-theme="dark"]) {
-    --background:          var(--color-zinc-950);
-    --foreground:          var(--color-zinc-100);
-    --surface:             var(--color-zinc-900);
-    --border:              var(--color-zinc-800);
-    --muted:               var(--color-zinc-900);
-    --muted-foreground:    var(--color-zinc-400);
-    --primary:             var(--color-amber-400);
-    --primary-foreground:  var(--color-zinc-950);
-    --primary-hover:       var(--color-amber-300);
-  }
-
-  html:not([data-theme="light"]):not([data-theme="dark"]) {
-    color-scheme: dark;
-  }
-}
-
 /* Map tokens to Tailwind utilities via @theme inline */
 @theme inline {
   --color-background:         var(--background);
@@ -72,7 +53,12 @@
 
 html {
   color-scheme: light;
-  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 html[data-theme="dark"] {
