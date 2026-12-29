@@ -1,3 +1,9 @@
+## v0.2.0 (2026-12-29)
+
+### Feat
+
+- **seo**: add JSON-LD structured data (#49)
+
 ## v0.1.11 (2026-12-29)
 
 ### Refactor
