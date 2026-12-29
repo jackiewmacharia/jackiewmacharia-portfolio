@@ -31,9 +31,9 @@ const projects = defineCollection({
     title: z.string(),
     description: z.string(),
     stack: z.array(z.string()),
-    githubUrl: z.url(),
+    // Optional so closed-source work can be listed
+    githubUrl: z.url().optional(),
     liveUrl: z.url().optional(),
-    image: z.string().optional(),
     featured: z.boolean().default(false),
   }),
 });

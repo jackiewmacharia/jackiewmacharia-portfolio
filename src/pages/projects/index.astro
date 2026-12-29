@@ -1,12 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { getCollection } from 'astro:content';
+import { getProjects } from '../../lib/content';
 
-const allProjects = await getCollection('projects');
+const allProjects = await getProjects();
 const featured = allProjects.filter(p => p.data.featured);
 const others = allProjects.filter(p => !p.data.featured);
-
 ---
 
 <BaseLayout
