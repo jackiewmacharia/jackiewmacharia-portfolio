@@ -25,3 +25,9 @@ User-agent: Googlebot
 Allow: /
 User-agent: bingbot
 Allow: /
+
+# Everyone else
+User-agent: *
+Allow: /
+
+Sitemap: https://jackiewmacharia.dev/sitemap-index.xml
