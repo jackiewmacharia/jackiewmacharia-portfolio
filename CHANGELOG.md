@@ -1,3 +1,9 @@
+## v0.1.8 (2026-12-29)
+
+### Fix
+
+- **deps**: update fontsource monorepo to v6 (#40)
+
 ## v0.1.7 (2026-12-29)
 
 ### Refactor
