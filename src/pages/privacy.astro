@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const sectionHeading = 'mb-3 text-xs font-mono uppercase tracking-widest text-muted-foreground';
+const link = 'text-primary hover:underline';
+---
+
+<BaseLayout
+  title="Privacy Policy | Jackline Macharia"
+  description="How jackiewmacharia.dev handles personal data"
+>
+  <main class="mx-auto max-w-2xl px-6 py-16">
+    <header class="mb-10">
+      <p class="mb-3 text-sm font-mono text-primary">legal</p>
+      <h1 class="text-4xl font-bold tracking-tight text-foreground">Privacy Policy</h1>
+    </header>
+
+    <div class="space-y-10 leading-relaxed text-foreground">
+      <section>
+        <h2 class={sectionHeading}>Controller</h2>
+        <p>
+          Jackline Macharia, Berlin, Germany ·
+          <a href="mailto:portfoliojwm@gmail.com" class={link}>portfoliojwm@gmail.com</a>.
+          Full contact details are in the <a href="/legal/" class={link}>legal notice</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class={sectionHeading}>In short</h2>
+        <p>
+          This is a static site. It sets no cookies, runs no analytics or tracking, and embeds
+          no third-party content. Fonts are served from this site, not from a font CDN.
+        </p>
+      </section>
+
+      <section>
+        <h2 class={sectionHeading}>Hosting and server logs</h2>
+        <p>
+          The site is hosted by Netlify, Inc. To deliver pages and keep the service secure,
+          Netlify processes technical data for each request, such as your IP address, the
+          time, the page requested, your browser's user agent and the referring page. This
+          may involve processing in the United States. The legal basis is the legitimate
+          interest in running a secure, working website (Art. 6(1)(f) GDPR). For details and
+          retention, see
+          <a href="https://www.netlify.com/privacy/" class={link}>Netlify's privacy policy</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class={sectionHeading}>Theme preference</h2>
+        <p>
+          If you use the light/dark toggle, your choice is saved in your browser's local
+          storage so it applies on your next visit. It stays on your device and is never sent
+          to this site or anyone else. You can clear it in your browser settings.
+        </p>
+      </section>
+
+      <section>
+        <h2 class={sectionHeading}>Email</h2>
+        <p>
+          If you email me, I use your address and message only to reply, and delete them
+          when they're no longer needed for that (Art. 6(1)(b) and (f) GDPR).
+        </p>
+      </section>
+
+      <section>
+        <h2 class={sectionHeading}>Links to other sites</h2>
+        <p>
+          Links to sites such as GitHub and LinkedIn are plain links. Nothing is sent to them
+          unless you follow one; from then on, their privacy policies apply.
+        </p>
+      </section>
+
+      <section>
+        <h2 class={sectionHeading}>Your rights</h2>
+        <p>
+          You have the right to access, rectification, erasure, restriction of processing,
+          data portability and to object (Art. 15–21 GDPR). Email me to use them. You can also
+          lodge a complaint with a supervisory authority, for example the Berlin
+          Commissioner for Data Protection and Freedom of Information.
+        </p>
+      </section>
+    </div>
+  </main>
+</BaseLayout>

@@ -8,7 +8,7 @@ const showBlog = await hasPosts();
 <footer class="mt-20 border-t border-border">
   <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm font-mono text-muted-foreground sm:flex-row">
     <p>&copy; 2020-{year} Jackie Macharia. All rights reserved.</p>
-    <nav class="flex items-center gap-6">
+    <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
       <a
         href="https://github.com/jackiewmacharia"
         target="_blank"
@@ -31,6 +31,7 @@ const showBlog = await hasPosts();
       {showBlog && <a href="/rss.xml" class="transition-colors hover:text-primary">RSS</a>}
       <a href="/sitemap-index.xml" class="transition-colors hover:text-primary">Sitemap</a>
       <a href="/legal/" class="transition-colors hover:text-primary">Legal</a>
+      <a href="/privacy/" class="transition-colors hover:text-primary">Privacy</a>
     </nav>
   </div>
 </footer>
